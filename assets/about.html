@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Über mich</title>
+    <link rel="stylesheet" href="../src/style.css" />
+    <script defer src="../src/app.js"></script>
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">Über mich</a></li>
+        <li><a href="projects.html">Projekte</a></li>
+        <li><a href="api.html">APIs</a></li>
+        <li><a href="contact.html">Kontakt</a></li>
+      </ul>
+
+      <!-- Dark Mode Toggle Button -->
+      <button id="dark-mode-toggle" class="dark-mode-toggle">
+        🌙 Dark Mode
+      </button>
+    </nav>
+    <!-- Hamburger-Menü für Mobile -->
+    <button id="hamburger-menu" class="hamburger-menu">
+      <div></div>
+      <div></div>
+      <div></div>
+    </button>
+
+    <!-- Hauptinhalt -->
+    <main>
+      <h1 class="gradient-text">Über Mich</h1>
+      <p class="about-subtitle">
+        Entdecken Sie meinen Weg durch Ausbildung, Praktika und Erfahrungen!
+      </p>
+
+      <!-- Lebenslauf -->
+      <div class="cv-container">
+        <div class="cv-box" onclick="openPDF('../Documents/Lebenslauf.pdf')">
+          <p class="cv-date">Aug 2019 - Jul 2022</p>
+          <h3>Ausbildung als Kaufmann EFZ Profil E</h3>
+          <p>Gemeindeverwaltung Frutigen</p>
+        </div>
+
+        <div class="cv-box" onclick="openPDF('Berufsmaturitaetszeugnis.pdf')">
+          <p class="cv-date">Aug 2022 - Jul 2023</p>
+          <h3>Berufsmaturität Typ Wirtschaft</h3>
+          <p>Wirtschaftsschule Thun</p>
+        </div>
+
+        <div class="cv-box" onclick="openPDF('Arbeitszeugnis_MediaMarkt.pdf')">
+          <p class="cv-date">Sep 2022 - Okt 2024</p>
+          <h3>Aushilfe 20% - Verkauf Unterhaltungselektronik</h3>
+          <p>MediaMarkt Thun</p>
+        </div>
+
+        <div class="cv-box" onclick="openPDF('Zeugnis_BFH.pdf')">
+          <p class="cv-date">Aug 2023 - Heute</p>
+          <h3>BSc Wirtschaftsinformatik</h3>
+          <p>Berner Fachhochschule</p>
+        </div>
+
+        <div class="cv-box" onclick="openPDF('Vorlage.pdf')">
+          <p class="cv-date">Jan 2024 - Dez 2025</p>
+          <h3>Aushilfe 20% - Finanzverwaltung und Softwareumstellung</h3>
+          <p>Gemeindeverwaltung Wattenwil</p>
+        </div>
+
+        <div class="cv-box" onclick="openPDF('Vorlage.pdf')">
+          <p class="cv-date">Okt 2024 - Heute</p>
+          <h3>
+            Aushilfe 20% - Bildung, Einwohnerkontrolle, Bauverwaltung,
+            Finanzverwaltung
+          </h3>
+          <p>Gemeindeverwaltung Frutigen</p>
+        </div>
+      </div>
+
+      <!-- Zertifikate -->
+      <h1 class="gradient-text">Zertifikate und Zeugnisse</h1>
+      <div class="cert-container">
+        <div class="cert-box" onclick="openPDF('Zeugnis_BFH.pdf')">
+          Zeugnis BFH
+        </div>
+        <div
+          class="cert-box"
+          onclick="openPDF('Arbeitszeugnis_MediaMarkt.pdf')"
+        >
+          Arbeitszeugnis MediaMarkt
+        </div>
+        <div class="cert-box" onclick="openPDF('Lehrzeugnis.pdf')">
+          Lehrzeugnis
+        </div>
+        <div class="cert-box" onclick="openPDF('Berufsmaturitaetszeugnis.pdf')">
+          Berufsmaturitätszeugnis
+        </div>
+        <div class="cert-box" onclick="openPDF('Fahigkeitszeugnis.pdf')">
+          Fahigkeitszeugnis
+        </div>
+        <div
+          class="cert-box"
+          onclick="openPDF('First_Certificate_in_English.pdf')"
+        >
+          First Certificate in English
+        </div>
+        <div class="cert-box" onclick="openPDF('Plida_Juniores_B2.pdf')">
+          Plida Juniores B2
+        </div>
+        <div class="cert-box" onclick="openPDF('Delf_B2.pdf')">Delf B2</div>
+        <div class="cert-box" onclick="openPDF('YoungPreneurs_Zertifikat.pdf')">
+          YoungPreneurs Zertifikat
+        </div>
+      </div>
+
+      <!-- Meine Hobbys -->
+      <h1 class="gradient-text">Meine Hobbys</h1>
+      <p>In diesem Teil zeige ich, wie ich meine Freizeit verbringe</p>
+
+    <div class="project-container">
+        <!-- Einzelnes Projekt -->
+        <div class="project-box">
+          <h2>Fotographie / Videographie</h2>
+          <p>
+            Momente festhalten, Erinnerungen schaffen und die Welt durch meine Linse sehen.
+            Ich liebe es, die Schönheit der Natur und die Emotionen der Menschen einzufangen.
+            Egal ob Landschaften, Porträts oder Action-Shots. 
+          </p>
+
+          <div class="media-slider">
+            <img src="images_videos/Landschaft_Bild_01.jpg" alt="Winterdekoration in Blumenstein" />
+            <img src="images_videos/Landschaft_Bild_02.jpg" alt="Winterdekoration in Blumenstein" />
+            <img src="images_videos/Landschaft_Bild_03.jpg" alt="Winterdekoration in Blumenstein" />
+            <img src="images_videos/Landschaft_Bild_04.jpg" alt="Winterdekoration in Blumenstein" />
+            <img src="images_videos/Landschaft_Bild_05.JPG" alt="Sonenuntergang hinter Ästen" />
+            <img src="images_videos/Landschaft_Bild_06.avif" alt="Aussicht Schallenbergpass Showkurve" />
+            <img src="images_videos/Landschaft_Bild_07.avif" alt="Portrait Motorradfahrerin" />
+            <video controls class="project-video">
+              <source src="images_videos/Landschaft_Video_01.mp4" type="video/mp4" alt="Ferienvideo Lago d'Iseo"/>
+              Dein Browser unterstützt dieses Video nicht.
+            </video> 
+            <video controls class="project-video">
+              <source src="images_videos/Landschaft_Video_04.mp4" type="video/mp4" alt="Splice Event Drohnenaufnahme"/>
+              Dein Browser unterstützt dieses Video nicht.
+            </video>
+            <video controls class="project-video">
+              <source src="images_videos/Yamaha_Video_01.mp4" type="video/mp4" alt="Video MT09"/>
+              Dein Browser unterstützt dieses Video nicht.
+            </video>
+          </div>
+        </div>
+
+        <div class="project-box">
+          <h2>Skate- und Snowboarden</h2>
+          <p>
+            Im Sommer wie auch im Winter verbringe ich meine Zeit gerne auf dem Board.
+            Im Sommer mit dem Skateboard und im Winter mit dem Snowboard.
+            Ich liebe es, neue Tricks zu lernen und meine Fähigkeiten zu verbessern.
+          </p>
+
+          <div class="media-slider">
+            <img src="images_videos/Skate_01.jpg" alt="Bild Skateboarden" />
+            <img src="images_videos/Skate_02.jpg" alt="Bild Skateboarden" />
+            <img src="images_videos/Skate_03.jpg" alt="Bild Skateboarden" />
+          </div>
+        </div>
+
+        <div class="project-box">
+          <h2>Fahrzeuge</h2>
+          <p>
+            Ich bin ein leidenschaftlicher Auto- / Motorradfahrer und geniesse es, neue und auch alte Fahrzeuge zu fahren.
+            Ich interessiere mich auch für die Technik hinter den Fahrzeugen und liebe es,
+            an meinem eigenen zu schrauben.
+          </p>
+
+          <div class="media-slider">
+            <img src="images_videos/Cupra_01.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_02.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_03.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_04.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_05.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_06.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_07.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_08.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Cupra_09.jpg" alt="Foto Cupra Formentor" />
+            <img src="images_videos/Yamaha_Bild_01.jpg" alt="Foto Yamaha MT09" />
+            <img src="images_videos/Yamaha_Bild_02.jpg" alt="Foto Yamaha MT09" />
+            <img src="images_videos/Yamaha_Bild_03.jpg" alt="Foto Yamaha MT09" />
+            <img src="images_videos/Yamaha_Bild_04.jpg" alt="Foto Yamaha MT09" />
+            <img src="images_videos/Yamaha_Bild_05.jpg" alt="Foto Yamaha MT09" />
+            <img src="images_videos/Yamaha_Bild_06.jpg" alt="Foto Yamaha MT09" />
+          </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div>carmelo.d.fede@gmail.com</div>
+      <p>Copyright &copy; 2025 Carmelo di Fede, Alle Rechte vorbehalten.</p>
+    </footer>
+  </body>
+</html>

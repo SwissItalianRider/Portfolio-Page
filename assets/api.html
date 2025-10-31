@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APIs & Technologien</title>
+    <link rel="stylesheet" href="../src/style.css" />
+    <script defer src="../src/app.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <nav>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="about.html">Über mich</a></li>
+        <li><a href="projects.html">Projekte</a></li>
+        <li><a href="api.html">APIs</a></li>
+        <li><a href="contact.html">Kontakt</a></li>
+      </ul>
+      <!-- Dark Mode Toggle Button -->
+      <button id="dark-mode-toggle" class="dark-mode-toggle">
+        🌙 Dark Mode
+      </button>
+    </nav>
+    <!-- Hamburger-Menü für Mobile -->
+    <button id="hamburger-menu" class="hamburger-menu">
+      <div></div>
+      <div></div>
+      <div></div>
+    </button>
+
+    <!-- Hauptinhalt -->
+    <main class="main">
+      <h1 class="gradient-text">APIs & Technologien</h1>
+      <p>
+        Diese Seite zeigt die Verwendung von Leaflet (Standortkarte) und
+        Open-Meteo (Wetterdaten).
+      </p>
+
+
+      <!-- Standortkarte -->
+      <section class="map-section">
+        <h2>Dein aktueller Standort</h2>
+        <p>
+          Bitte erlaube den Zugriff auf deinen Standort, damit die Karte geladen
+          werden kann.
+        </p>
+        <p>In dieser Karte wird dein Aktueller Standort sowie alle Pässe die ich mit dem Motorrad bereist habe angezeigt.</p>
+        <div id="map-container">
+          <div id="map"></div>
+        </div>
+      </section>
+
+      <!-- Wetterdaten -->
+      <section class="weather-forecast">
+        <h2>Wetter – Rückblick - Heute, Vorhersage</h2>
+        <p>Hier wird das Wetter von Gestern, Heute und den nächsten 5 Tagen angezeigt</p>
+        <p id="forecast-location">Ort wird geladen...</p>
+        <p id="forecast-info">Lade Wetterdaten...</p>
+        <div id="forecast-sliders-container"></div>
+
+        </div>
+      </section>
+      
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div>carmelo.d.fede@gmail.com</div>
+      <p>Copyright &copy; 2025 Carmelo di Fede, Alle Rechte vorbehalten.</p>
+    </footer>
+  </body>
+</html>

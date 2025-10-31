@@ -1,0 +1,586 @@
+/* ========== Reset ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease-in-out;
+}
+
+/* ========== Sidebar Navigation (Desktop) ========== */
+nav {
+  width: 250px;
+  background: #f4f4f4;
+  padding: 20px;
+  position: fixed;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  left: 0;
+  transition: transform 0.3s ease-in-out;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+nav ul li {
+  margin: 10px 0;
+}
+
+nav ul li a {
+  text-decoration: none;
+  font-size: 1.2em;
+  color: #333;
+  display: block;
+  padding: 10px;
+}
+
+/* ========== Hauptinhalt ========== */
+main {
+  margin-left: 270px; /* Platz für Sidebar */
+  padding: 10px;
+  max-width: calc(100% - 270px);
+  transition: margin-left 0.6s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+}
+
+/* ========== Titel Styling ========== */
+h1 {
+  font-size: 2.5em;
+  font-weight: bold;
+  text-align: center;
+  color: black;
+  margin-top: 50px; /* Titel weiter nach unten verschieben */
+  margin-bottom: 20px;
+}
+
+.gradient-text {
+  background: linear-gradient(to right, #7a00ff, #ff00cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Stellt sicher, dass der restliche Text im Light/Dark Mode korrekt ist */
+h1 {
+  color: black; /* Standardfarbe für Light Mode */
+}
+
+body.dark-mode h1 {
+  color: white; /* Farbe für Dark Mode */
+}
+
+/* ========== Text Styling ========== */
+h2 {
+  margin-bottom: 12px;     /* Abstand unterhalb des Titels */
+  line-height: 1.4;         /* Zeilenhöhe im Titel */
+}
+
+p {
+  margin-bottom: 16px;     /* Abstand unter den Absätzen */
+  line-height: 1.6;         /* Zeilenhöhe im Fließtext */
+}
+
+
+/* ========== Hamburger-Menü (Mobile) ========== */
+.hamburger-menu {
+  display: none;
+}
+
+/* ========== Dark Mode Button ========== */
+.dark-mode-toggle {
+  width: 100%;
+  padding: 10px;
+  margin-top: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 1em;
+  background-color: #333;
+  color: white;
+  transition: background 0.6s, color 0.6s;
+}
+
+.dark-mode-toggle:hover {
+  background-color: #555;
+}
+
+/* ========== Dark Mode Styling ========== */
+body.dark-mode {
+  background-color: #1e1e1e;
+  color: #ffffff;
+}
+
+body.dark-mode nav {
+  background-color: #333;
+}
+
+body.dark-mode nav ul li a {
+  color: #ffffff;
+}
+
+body.dark-mode .dark-mode-toggle {
+  background-color: #ddd;
+  color: #333;
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+  background-color: #bbb;
+}
+
+/* ========== Mobile Ansicht ========== */
+@media (max-width: 768px) {
+  /* Hamburger-Menü sichtbar */
+  .hamburger-menu {
+    display: flex;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1100;
+    width: 50px;
+    height: 50px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hamburger-Icon */
+  .hamburger-menu div {
+    width: 35px;
+    height: 4px;
+    background-color: black;
+    margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  /* Sidebar verstecken */
+  nav {
+    transform: translateX(-100%);
+    width: 250px;
+    background: #f4f4f4;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.6s ease-in-out;
+  }
+
+  /* Sidebar sichtbar, wenn Menü offen */
+  nav.open {
+    transform: translateX(0);
+  }
+
+  /* Hauptinhalt soll sich mit dem Menü verschieben */
+  main {
+    margin-left: 0;
+    max-width: 100%;
+    transition: transform 0.6s ease-in-out;
+  }
+
+  /* Wenn Menü geöffnet ist, den Inhalt nach rechts schieben */
+  body.menu-open main {
+    transform: translateX(250px);
+  }
+
+  /* Wenn Menü geschlossen ist, den Inhalt zurücksetzen */
+  body:not(.menu-open) main {
+    transform: translateX(0);
+  }
+
+  /* Titel für Mobile weiter nach unten und rechts verschieben */
+  h1 {
+    margin-top: 50px;
+    margin-left: 16px;
+  }
+}
+
+/* ========== Bild Styling ========== */
+.main-image {
+  width: 400px;
+  height: 400px;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  margin-top: 60px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+
+/* ========== Projekt Sektion ========== */
+.project-container {
+  width: 80%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.project-box {
+  padding: 15px;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Project Light Mode */
+body.light-mode .project-box {
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* Project Dark Mode */
+body.dark-mode .project-box {
+  background: #16161e;
+  color: #fff;
+}
+
+.project-box h2 {
+  margin-bottom: 10px;
+}
+
+.media-slider {
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+  padding-top: 10px;
+}
+
+.media-slider img {
+  height: 250px;
+  border-radius: 8px;
+}
+
+.media-slider pre {
+  background: #333;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  overflow-x: auto;
+  white-space: pre;
+  min-width: 300px;
+}
+
+body.light-mode .media-slider pre {
+  background: #eee;
+  color: black;
+}
+
+/* ========== Video Styling ========== */
+.project-video {
+  max-width: 100%;
+  height: 250px;
+  border-radius: 10px;
+  margin-top: 0px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 Seitenverhältnis */
+  height: 0;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+}
+
+/* ========== Leaflet Styling ========== */
+.map-container {
+  max-width: 1200px;
+  width: 80%;
+  margin: 50px, auto;
+  padding: 20px;
+  align-items: center;
+}
+
+#map {
+  width: 100%;
+  height: 500px;
+  border-radius: 10px;
+}
+
+/* ========== Wetter Sektion ========== */
+.weather-forecast {
+  width: 80%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .weather-forecast {
+  background: #16161e;
+  color: #fff;
+}
+
+.weather-forecast table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.weather-forecast th, .weather-forecast td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+body.dark-mode .weather-forecast th,
+body.dark-mode .weather-forecast td {
+  border-color: #555;
+}
+
+/* Responsive Wetter-Slider (horizontal scroll) */
+.forecast-slider-wrapper {
+  overflow-x: auto;
+  width: 100%;
+  max-width: 1000px;
+  margin: 50px auto;
+  padding-bottom: 10px;
+}
+
+.forecast-slider {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 10px;
+  scroll-snap-type: x mandatory;
+}
+
+.forecast-card {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-width: 140px;
+  max-width: 180px;
+  background: #f4f4f4;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+
+body.dark-mode .forecast-card {
+  background: #2a2a2a;
+  color: white;
+}
+
+/* Mobile Anpassung */
+@media (max-width: 600px) {
+  .forecast-card {
+    min-width: 120px;
+    font-size: 0.9em;
+  }
+
+  .forecast-slider-wrapper {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+
+/* ========== CV Sektion ========== */
+.cv-container {
+  width: 80%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cv-box {
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+
+.cv-box:hover {
+  background: #a4a4a4;
+}
+
+/* CV Light Mode */
+body.light-mode .cv-box {
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* CV Dark Mode */
+body.dark-mode .cv-box {
+  background: #16161e;
+  color: #fff;
+}
+
+/* ========== Zertifikate ========== */
+.cert-title {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 2em;
+}
+
+.cert-container {
+  width: 80%;
+  margin: 20px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.cert-box {
+  padding: 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  min-width: 200px;
+  box-shadow: 0px 0px 15px rgba(0,0,0,0.2);
+}
+
+.cert-box:hover {
+  background: #a4a4a4;
+}
+
+/* CV Light Mode */
+body.light-mode .cert-box {
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* CV Dark Mode */
+body.dark-mode .cert-box {
+  background: #16161e;
+  color: #fff;
+}
+
+/* ========== Kontaktformular ========== */
+.contact-container {
+  width: 80%;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Kontaktformular Light Mode */
+body.light-mode .contact-container {
+  background: #f9f9f9;
+  color: #333;
+}
+
+/* Kontaktformular Dark Mode */
+body.dark-mode .contact-container {
+  background: #16161e;
+  color: #fff;
+}
+
+/* Formularüberschrift */
+.contact-container h2 {
+  font-size: 2em;
+  background: linear-gradient(to right, #7a00ff, #ff00cc);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Input-Felder */
+.contact-container input,
+.contact-container textarea {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  border: 0.1px solid black;
+  background: #f4f4f4;
+  color: black;
+}
+
+/* Dark Mode Input-Felder */
+body.dark-mode .contact-container input,
+body.dark-mode .contact-container textarea {
+  background: #222;
+  color: white;
+}
+
+/* Senden-Button */
+.contact-container button {
+  width: 90%;
+  padding: 12px;
+  margin-top: 10px;
+  background: linear-gradient(to right, #7a00ff, #ff00cc);
+  border: none;
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-container button:hover {
+  opacity: 0.8;
+}
+
+/* ========== Footer Styling ========== */
+/* Standard-Footer (Desktop) */
+footer {
+  width: calc(100% - 250px); /* Verhindert Überhang durch Sidebar */
+  margin-left: 250px;
+  background: #f4f4f4;
+  padding: 15px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden; /* Stellt sicher, dass kein horizontaler Scroll entsteht */
+}
+
+/* Dark Mode Footer Styling */
+body.dark-mode footer {
+  background: #333;
+  color: white;
+}
+
+/* Mobile Anpassung (Hamburger-Menü aktiv) */
+@media (max-width: 768px) {
+  footer {
+    width: 100%;
+    text-align: center;
+    margin-left: 0; /* Sidebar wird entfernt, Footer bleibt in der Mitte */
+    padding 15px 0;
+  }
+}
